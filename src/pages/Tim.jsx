@@ -1,8 +1,17 @@
+import { useState } from 'react'
 import { anggota } from '../data/anggota.js'
 import { info } from '../data/info.js'
 
 function inisial(nama) {
   return nama.split(' ').filter(Boolean).slice(0, 2).map((s) => s[0]).join('').toUpperCase()
+}
+
+function Avatar({ nama, foto }) {
+  const [gagal, setGagal] = useState(false)
+  if (foto && !gagal) {
+    return <img className="avatar" src={foto} alt={`Foto ${nama}`} onError={() => setGagal(true)} />
+  }
+  return <div className="avatar avatar-initial">{inisial(nama)}</div>
 }
 
 export default function Tim() {
@@ -17,11 +26,7 @@ export default function Tim() {
       <div className="grid grid-team">
         {anggota.map((a) => (
           <article className="card member" key={a.nama + a.nim}>
-            {a.foto ? (
-              <img className="avatar" src={a.foto} alt={`Foto ${a.nama}`} />
-            ) : (
-              <div className="avatar avatar-initial">{inisial(a.nama)}</div>
-            )}
+            <Avatar nama={a.nama} foto={a.foto} />
             <h3>{a.nama}</h3>
             <p className="nim">NIM {a.nim}</p>
             <p className="role">{a.peran}</p>
