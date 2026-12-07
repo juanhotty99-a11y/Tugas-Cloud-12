@@ -55,7 +55,7 @@ Lalu buka `http://localhost:5173` di browser.
 5. Klik **Deploy**, tunggu ±1 menit sampai muncul tulisan *Congratulations!*.
 6. Klik **Continue to Dashboard**. Domain aplikasi terlihat di bagian **Domains**, misalnya `tugas-cloud-12.vercel.app`.
 
-> **PENTING – lakukan ini dulu sebelum import ke Vercel:** saat ini kode ada di branch `claude/beautiful-tesla-ninu5e`, sedangkan branch `main` belum ada. Buat `main` dari branch itu: di GitHub buka repo → klik dropdown branch (kiri atas daftar file) → pilih `claude/beautiful-tesla-ninu5e` → klik **View all branches** → **New branch** → nama `main`, source `claude/beautiful-tesla-ninu5e` → **Create**. Setelah itu Vercel akan men-deploy `main` sebagai **Production**. Edit data anggota juga dilakukan di branch `main`.
+> **Catatan branch:** default branch repo ini adalah `claude/beautiful-tesla-ninu5e`, jadi Vercel otomatis men-deploy branch tersebut sebagai **Production**. Tidak perlu membuat branch `main`.
 
 Setiap kali kamu mengubah file di GitHub (misalnya data anggota), Vercel otomatis build & deploy ulang.
 
